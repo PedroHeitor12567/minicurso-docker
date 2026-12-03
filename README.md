@@ -47,7 +47,7 @@ docker pull postgres:16
 ### 4. Clone este repositório
 
 ```bash
-git clone <URL-DO-REPOSITORIO>
+git clone https://github.com/PedroHeitor12567/minicurso-docker.git
 cd minicurso-docker
 ```
 
