@@ -1,23 +1,16 @@
-# TODO 1: escolha a imagem-base (dica: python 3.12, versão "slim")
-FROM
+FROM python:3.12-slim
 
-# TODO 2: defina /app como diretório de trabalho
-WORKDIR
+WORKDIR /app
 
-# Faz o Python mostrar os logs na hora, sem guardar em buffer
 ENV PYTHONUNBUFFERED=1
 
-# TODO 3: copie SÓ o arquivo de dependências (app/requirements.txt) para a pasta atual
-COPY
+# Dependências primeiro: se só o código mudar, o Docker reaproveita esta camada
+COPY app/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# TODO 4: instale as dependências com pip (use --no-cache-dir)
-RUN
+# Depois o código
+COPY app/ .
 
-# TODO 5: agora copie o resto do código da pasta app/
-COPY
+EXPOSE 8000
 
-# TODO 6: documente que a aplicação usa a porta 8000
-EXPOSE
-
-# Comando que inicia a API quando o container sobe
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
