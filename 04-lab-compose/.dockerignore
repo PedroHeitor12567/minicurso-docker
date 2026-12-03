@@ -1,0 +1,9 @@
+.git
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+solucao/
+README.md
+compose.yaml

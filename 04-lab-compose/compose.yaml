@@ -1,0 +1,34 @@
+# Complete os TODOs. Valide com: docker compose config
+services:
+  api:
+    # TODO 1: construa a imagem a partir do Dockerfile desta pasta (build: .)
+
+    # TODO 2: publique a porta 8000 do container na 8000 do seu computador
+    ports: []
+
+    environment:
+      # A senha é lida do .env (POSTGRES_PASSWORD). O endereço do banco é o NOME DO SERVIÇO: db
+      DATABASE_URL: postgresql://app:${POSTGRES_PASSWORD}@db:5432/appdb
+
+    # TODO 3: só inicie a api quando o db estiver saudável (depends_on + condition: service_healthy)
+
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: appdb
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    # TODO 4: monte o volume nomeado postgres_data em /var/lib/postgresql/data
+    # (repare: NÃO publicamos a porta 5432 — só a api, pela rede interna, precisa dela)
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d appdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+# TODO 5: declare o volume postgres_data
